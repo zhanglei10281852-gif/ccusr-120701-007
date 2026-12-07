@@ -1,0 +1,22 @@
+[
+  {
+    "id": "class-A",
+    "station": "A",
+    "start": 100,
+    "end": 180,
+    "arrival": 90,
+    "maxError": 2,
+    "preferred": "high",
+    "acceptedMinimum": "low"
+  },
+  {
+    "id": "class-B",
+    "station": "B",
+    "start": 100,
+    "end": 180,
+    "arrival": 90,
+    "maxError": 2,
+    "preferred": "high",
+    "acceptedMinimum": "low"
+  }
+]

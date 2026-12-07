@@ -1,0 +1,3 @@
+import fs from 'node:fs';import {crc32} from 'node:zlib';import {pathToFileURL} from 'node:url';
+export function curve(b){if(b.length<16||b.subarray(0,4).toString()!=='CV01')throw Error('curve header');const n=b.readUInt16LE(4),period=b[6],station=b[7],start=b.readUInt32LE(8);if(!n||![1,8].includes(period)||![1,2].includes(station)||b.length!==16+n*2||b.readUInt32LE(b.length-4)!==crc32(b.subarray(0,-4)))throw Error('curve shape or CRC');return {station,start,period,samples:Array.from({length:n},(_,i)=>b.readInt16LE(12+i*2))};}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)console.log(JSON.stringify(curve(fs.readFileSync(process.argv[2]))));

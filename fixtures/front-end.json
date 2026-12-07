@@ -1,0 +1,42 @@
+{
+  "ranges": {
+    "narrow": {
+      "gainQ8": 512,
+      "limit": 127
+    },
+    "wide": {
+      "gainQ8": 224,
+      "limit": 511
+    }
+  },
+  "faultWindow": [
+    250,
+    259
+  ],
+  "faultTime": 250,
+  "lockTime": 259,
+  "stepBefore": 3,
+  "stepAfter": 5,
+  "station": "B",
+  "baseOffset": -19,
+  "shiftOffset": 53,
+  "clockJump": 73,
+  "channels": {
+    "sense": 3,
+    "comparison": 7
+  },
+  "independentPulse": [
+    244,
+    348
+  ],
+  "loads": {
+    "lab-cal-2": [
+      -32,
+      48
+    ]
+  },
+  "eligibleWindow": [
+    308,
+    388
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "heads": {
+    "quick": {
+      "origin": 205,
+      "quantum_ns": 625,
+      "sample_period_ns": 250000,
+      "aperture_ns": 0,
+      "anchor_error_ns": 4500,
+      "actual_delay_ns": 37000,
+      "reference_delay_bounds_ns": [
+        34000,
+        40000
+      ],
+      "digital_gain": 5,
+      "bias": -9,
+      "read_quantum_error": 1
+    },
+    "hold": {
+      "origin": 300,
+      "quantum_ns": 1000,
+      "sample_period_ns": 400000,
+      "aperture_ns": 80000,
+      "anchor_error_ns": 6500,
+      "actual_delay_ns": 84000,
+      "reference_delay_bounds_ns": [
+        80000,
+        90000
+      ],
+      "digital_gain": 4,
+      "bias": 17,
+      "read_quantum_error": 1
+    }
+  },
+  "events": {
+    "door-C17": {
+      "edge_ns": 415010000,
+      "fixture": "door-17",
+      "mount": "turn-in",
+      "differential_delay_ns": {
+        "quick": 0,
+        "hold": 540000
+      },
+      "direction": 1
+    },
+    "door-D21": {
+      "edge_ns": 453020000,
+      "fixture": "door-21",
+      "mount": "turn-out",
+      "differential_delay_ns": {
+        "quick": 610000,
+        "hold": 0
+      },
+      "direction": -1
+    }
+  },
+  "common_scope_rule": {
+    "threshold_abs_mv": 40,
+    "single_crossing_max_gap_ns": 425000,
+    "requested_delay_interval_max_width_ns": 730000
+  },
+  "retake": {
+    "shared_page_old": [
+      408,
+      428
+    ],
+    "trace_chip_old_address": 1024,
+    "old_chunk_wanted": 32,
+    "old_physically_cut_after": 17,
+    "old_consumer_retained": {
+      "device": "classic-curve",
+      "event": "door-C17",
+      "scope_ms": [
+        409,
+        419
+      ]
+    },
+    "new_page": [
+      444,
+      464
+    ],
+    "new_trace_chip_region": [
+      2048,
+      6144
+    ],
+    "new_event": "door-D21",
+    "new_actual_mount": "turn-out"
+  }
+}

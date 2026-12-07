@@ -1,0 +1,67 @@
+{
+  "banks": 2,
+  "bankBytes": 960,
+  "periods": {
+    "high": 1,
+    "low": 8
+  },
+  "clocks": {
+    "A": {
+      "origin": 250,
+      "step": 2,
+      "gainQ8": 192,
+      "offset": -7
+    },
+    "B": {
+      "origin": 230,
+      "step": 3,
+      "gainQ8": 224,
+      "offset": 11
+    }
+  },
+  "triggerClocks": {
+    "A": {
+      "origin": 251,
+      "step": 1
+    },
+    "B": {
+      "origin": 219,
+      "step": 2
+    }
+  },
+  "triggers": {
+    "A": [
+      140,
+      244,
+      348
+    ],
+    "B": [
+      144,
+      248,
+      352
+    ]
+  },
+  "highAvailable": [
+    [
+      100,
+      180
+    ],
+    [
+      204,
+      284
+    ],
+    [
+      308,
+      388
+    ],
+    [
+      408,
+      428
+    ],
+    [
+      444,
+      464
+    ]
+  ],
+  "maxTimeError": 2
+}

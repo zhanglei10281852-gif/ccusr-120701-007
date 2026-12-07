@@ -1,0 +1,128 @@
+[
+  {
+    "op": "setRange",
+    "args": [
+      {
+        "at": 200,
+        "range": "narrow",
+        "lead": "contact"
+      }
+    ]
+  },
+  {
+    "op": "probe",
+    "args": [
+      {
+        "at": 201,
+        "load": "lab-cal-2"
+      }
+    ]
+  },
+  {
+    "op": "arm",
+    "args": [
+      {
+        "station": "B",
+        "mode": "high",
+        "start": 204,
+        "end": 284,
+        "bank": 0
+      }
+    ]
+  },
+  {
+    "op": "mark",
+    "args": [
+      203
+    ]
+  },
+  {
+    "op": "capture",
+    "args": [
+      {
+        "from": 204,
+        "to": 284,
+        "channels": [
+          "sense",
+          "comparison"
+        ],
+        "token": 1,
+        "page": 1
+      }
+    ]
+  },
+  {
+    "op": "mark",
+    "args": [
+      284
+    ]
+  },
+  {
+    "op": "setRange",
+    "args": [
+      {
+        "at": 298,
+        "range": "wide",
+        "lead": "contact"
+      }
+    ]
+  },
+  {
+    "op": "probe",
+    "args": [
+      {
+        "at": 299,
+        "load": "lab-cal-2"
+      }
+    ]
+  },
+  {
+    "op": "arm",
+    "args": [
+      {
+        "station": "B",
+        "mode": "high",
+        "start": 308,
+        "end": 388,
+        "bank": 1
+      }
+    ]
+  },
+  {
+    "op": "mark",
+    "args": [
+      300
+    ]
+  },
+  {
+    "op": "mark",
+    "args": [
+      301
+    ]
+  },
+  {
+    "op": "capture",
+    "args": [
+      {
+        "from": 308,
+        "to": 388,
+        "channels": [
+          "sense",
+          "comparison"
+        ],
+        "token": 2,
+        "page": 2
+      }
+    ]
+  },
+  {
+    "op": "mark",
+    "args": [
+      389
+    ]
+  },
+  {
+    "op": "evidence",
+    "args": []
+  }
+]

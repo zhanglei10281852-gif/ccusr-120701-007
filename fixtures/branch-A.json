@@ -1,0 +1,83 @@
+[
+  {
+    "op": "arm",
+    "args": [
+      {
+        "station": "A",
+        "mode": "low",
+        "start": 100,
+        "end": 180,
+        "bank": 0
+      }
+    ]
+  },
+  {
+    "op": "arm",
+    "args": [
+      {
+        "station": "B",
+        "mode": "low",
+        "start": 100,
+        "end": 180,
+        "bank": 0
+      }
+    ]
+  },
+  {
+    "op": "arm",
+    "args": [
+      {
+        "station": "A",
+        "mode": "high",
+        "start": 100,
+        "end": 180,
+        "bank": 0
+      }
+    ]
+  },
+  {
+    "op": "advance",
+    "args": [
+      180
+    ]
+  },
+  {
+    "op": "read",
+    "args": [
+      "A",
+      "low",
+      0
+    ]
+  },
+  {
+    "op": "read",
+    "args": [
+      "B",
+      "low",
+      0
+    ]
+  },
+  {
+    "op": "read",
+    "args": [
+      "A",
+      "high",
+      0
+    ]
+  },
+  {
+    "op": "anchor",
+    "args": [
+      "A",
+      "sample",
+      100
+    ]
+  },
+  {
+    "op": "trigger",
+    "args": [
+      "A",
+      140
+    ]
+  }
+]
