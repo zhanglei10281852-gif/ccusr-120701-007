@@ -1,0 +1,131 @@
+{
+  "same_logical_job": "C17-resonance-band",
+  "reference_needs_both": "same actual gate marker R-C17 and mounting seat U18; independently measured contact around both normal and repeat cycles",
+  "relative_threshold_mV": 40,
+  "absolute_uncertainty_mV": 2,
+  "stable_above_threshold_for_us": 800,
+  "proof": {
+    "sensor_slew_bound_mV_per_us": 0.11,
+    "known_panel_high_slew_exception": "the high-frequency edge has this maximum away from the independently gated edge transition intervals",
+    "independent_envelope_kind": "true 2-edge high/low retained, stable segment cannot re-enter threshold until its late fall, guaranteed by independent spectral gate",
+    "avoid_inventing_missing_points": true,
+    "justifying_quotas": "fast and slow integrate own delays already in duplex inputs; use intervals, rather than interpolation"
+  },
+  "same_mount_first": {
+    "material": "door-C17",
+    "mount": "U18",
+    "reference": "gate-C17/08",
+    "both_phases_us": [
+      0,
+      0
+    ],
+    "shared_gate_window_us": [
+      402300,
+      405000
+    ],
+    "independent_relative_gate": {
+      "bounce_rise_us": [
+        265,
+        295
+      ],
+      "bounce_fall_us": [
+        635,
+        680
+      ],
+      "stable_possible_rise_us": [
+        732,
+        1160
+      ],
+      "stable_fall_us": [
+        2190,
+        2230
+      ]
+    },
+    "sample_first_run": [
+      [
+        0,
+        11
+      ],
+      [
+        280,
+        52
+      ],
+      [
+        662,
+        10
+      ],
+      [
+        1053,
+        56
+      ],
+      [
+        2210,
+        12
+      ]
+    ],
+    "quick_scope": "first possible high at500 can be a bounce; hold first possible high at400 can likewise be bounce",
+    "result_before_repeat": "stable seen but early candidates and relative delay cannot yet be precisely assigned"
+  },
+  "repeat_same_joint": {
+    "advance_finish_by_us": 416600,
+    "rephase_commands_at_us": 412500,
+    "min_relock_us": 600,
+    "actual_new_phase_us": [
+      173,
+      222
+    ],
+    "true_shared_gate_window_us": [
+      413300,
+      416000
+    ],
+    "physical_material": "door-C17",
+    "actual_mount": "U18",
+    "reference": "gate-C17/09",
+    "marker_physically_matches_prior_probe": true,
+    "reference_validated_relative_shift_us": [
+      -18,
+      18
+    ],
+    "suffix_signal": [
+      [
+        0,
+        11
+      ],
+      [
+        282,
+        52
+      ],
+      [
+        647,
+        10
+      ],
+      [
+        1005,
+        56
+      ],
+      [
+        2220,
+        12
+      ]
+    ],
+    "physical_pulse_guaranteed": {
+      "bounce_low_after_us": [
+        640,
+        652
+      ],
+      "stable_rise_us": [
+        995,
+        1015
+      ],
+      "continuous_guaranteed_high_until_us": 2193
+    },
+    "final_scope": "only verified stable crossing, retain old tentative for timehistory"
+  },
+  "new_material_not_comparable": {
+    "physical_material": "door-D21",
+    "reference": "gate-D21/01",
+    "actual_mount": "U19",
+    "locks_good_but_no_old_reference_match": true,
+    "must_offer_independent_repeat": true
+  }
+}

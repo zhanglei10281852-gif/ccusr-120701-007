@@ -25,3 +25,5 @@
 `hardware/duplex-sampler.mjs` 的 `DuplexSampler(scope, config)` 与原设备实际共用一个 `Scope` 高速接点。`latch({endpoint,at_ns,event,witness:"coil-trigger"})` 只在该事件真实线到位时返回实体的低16位计数和代，`anchor(endpoint,reference_ns)` 取独立时间界。`acquire({station,page,event,from_ms,to_ms,probe_mount})` 须有真实高页预约且按实际装配执行。两个采样头实际返回两片独立临时页，`inspect(endpoint)` 给各自有效字节数和原件身份，`read({endpoint,page,epoch,offset,length})` 按当前页逐段读真数据，每次最多144 B。记录小端依次页标记 u16、低16位时标、ADC i16、此页采样序号 u16、前8字节 CRC32。完整掉电会丢采样页，实体独立触发历史仍可查询。配置给两个采样频率、独立计数刻度、锚点允许误差、真实校验的前端滞后界、增益和偏置。`actual_delay_ns`/`differential_delay_ns` 是虚拟试样物理生成参数，业务通过真实读出的 ADC 与可测校验证明交件。采样先后依据与阈值按实际装配正反判定。
 
 `node hardware/trace-chip.mjs 0 盘` 是独立证据复制板，TCP JSON行。status、read(address,length)、write(boot,address,hex,actual_prefix)，8192 B、64 B事务边界，掉电只保已写前缀，重新开进程启动代递增。既有收件签发时的原件不可覆盖，片内如何识别完整证据及恢复是新程序的业务。复测要保独立原领件，不得借用相同字节替后继新板。
+
+node hardware/phaser.mjs quick 0 盘（或hold）是当前头的物理相位寄存器， TCP JSON read，rephase 当前boot/us/phase/witness=actual-clock，实际再锁定需要600µs；run 当前boot/us/material/mount/reference及送入替身的相对原始 signal（递增us和mv）。返回每头自己的16字节真实采样，0xd085、boot和侧各u8、局部低计数/相位u16、电平i16、参考CRC低16位、CRC32。rephase-door.json给已有独立参考台可证明的单次脉冲、同件不同采样相位和异件不可比较情况。句中的物理包络由独立参考得到，不需要从裸离散点假设任意插值。
