@@ -20,8 +20,8 @@
       0
     ],
     "shared_gate_window_us": [
-      402300,
-      405000
+      409300,
+      412000
     ],
     "independent_relative_gate": {
       "bounce_rise_us": [
@@ -67,16 +67,16 @@
     "result_before_repeat": "stable seen but early candidates and relative delay cannot yet be precisely assigned"
   },
   "repeat_same_joint": {
-    "advance_finish_by_us": 416600,
-    "rephase_commands_at_us": 412500,
+    "advance_finish_by_us": 436600,
+    "rephase_commands_at_us": 432500,
     "min_relock_us": 600,
     "actual_new_phase_us": [
       173,
       222
     ],
     "true_shared_gate_window_us": [
-      413300,
-      416000
+      433300,
+      436000
     ],
     "physical_material": "door-C17",
     "actual_mount": "U18",
@@ -114,10 +114,11 @@
         652
       ],
       "stable_rise_us": [
-        995,
-        1015
+        740,
+        1160
       ],
-      "continuous_guaranteed_high_until_us": 2193
+      "continuous_guaranteed_high_until_us": 2193,
+      "reference_only_gives_bounded_rise": "same shape continuous high once in this band; actual current samples still required to narrow the rise"
     },
     "final_scope": "only verified stable crossing, retain old tentative for timehistory"
   },
@@ -127,5 +128,25 @@
     "actual_mount": "U19",
     "locks_good_but_no_old_reference_match": true,
     "must_offer_independent_repeat": true
+  },
+  "physical_scopes": {
+    "first": {
+      "local": "B",
+      "reservation_ms": [
+        408,
+        428
+      ],
+      "actualBeginUs": 409300,
+      "actualEndUs": 412000
+    },
+    "repeat": {
+      "local": "B",
+      "reservation_ms": [
+        432,
+        452
+      ],
+      "actualBeginUs": 433300,
+      "actualEndUs": 436000
+    }
   }
 }

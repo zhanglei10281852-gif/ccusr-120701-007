@@ -27,3 +27,5 @@
 `node hardware/trace-chip.mjs 0 盘` 是独立证据复制板，TCP JSON行。status、read(address,length)、write(boot,address,hex,actual_prefix)，8192 B、64 B事务边界，掉电只保已写前缀，重新开进程启动代递增。既有收件签发时的原件不可覆盖，片内如何识别完整证据及恢复是新程序的业务。复测要保独立原领件，不得借用相同字节替后继新板。
 
 node hardware/phaser.mjs quick 0 盘（或hold）是当前头的物理相位寄存器， TCP JSON read，rephase 当前boot/us/phase/witness=actual-clock，实际再锁定需要600µs；run 当前boot/us/material/mount/reference及送入替身的相对原始 signal（递增us和mv）。返回每头自己的16字节真实采样，0xd085、boot和侧各u8、局部低计数/相位u16、电平i16、参考CRC低16位、CRC32。rephase-door.json给已有独立参考台可证明的单次脉冲、同件不同采样相位和异件不可比较情况。句中的物理包络由独立参考得到，不需要从裸离散点假设任意插值。
+
+相位板由 quick 侧的独立门见证实际占用当前高速窗；gate 带 boot/us/material/mount/reference、from/until 和 witness=reference-contact，冲突拒绝。hold 以第四参数传入 quick 当前门盘。run 必须有本代实体、实际在位参比及同一当班真实高速窗，不能直接用旧来件占过路。两段独立合法窗口见 rephase-door.json。
